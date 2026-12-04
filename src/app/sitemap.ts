@@ -3,7 +3,7 @@ import { MetadataRoute } from 'next'
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
-      url: 'https://meetprerna-travel.vercel.app',
+      url: 'https://travel.meetprerna.com',
       changeFrequency: 'monthly',
       priority: 1,
     },

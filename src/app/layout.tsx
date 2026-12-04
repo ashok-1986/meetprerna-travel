@@ -33,7 +33,7 @@ const gambetta = localFont({
 export const metadata: Metadata = {
   title: 'Hand-Poked Tattoos & Slow Travel Stories | Prerna',
   description: 'Hand-poked tattoos and honest travel storytelling across India. Book a meaningful tattoo experience or create place-led content for your stay.',
-  metadataBase: new URL('https://meetprerna-travel.vercel.app'),
+  metadataBase: new URL('https://travel.meetprerna.com'),
   alternates: {
     canonical: '/',
   },

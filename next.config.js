@@ -1,6 +1,10 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Static export for Cloudflare (Workers static assets). Output goes to ./out
+  output: 'export',
   images: {
+    // next/image optimisation needs a server; images are already .webp in /public
+    unoptimized: true,
     remotePatterns: [
       {
         protocol: 'https',
@@ -8,28 +12,8 @@ const nextConfig = {
       },
     ],
   },
-  async headers() {
-    return [
-      {
-        source: '/images/:all*',
-        headers: [
-          {
-            key: 'Cache-Control',
-            value: 'public, max-age=31536000, immutable',
-          },
-        ],
-      },
-      {
-        source: '/fonts/:all*',
-        headers: [
-          {
-            key: 'Cache-Control',
-            value: 'public, max-age=31536000, immutable',
-          },
-        ],
-      },
-    ]
-  },
+  // Cache headers for /images and /fonts now live in public/_headers
+  // (headers() is not supported with output: 'export').
 }
 
 module.exports = nextConfig
